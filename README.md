@@ -50,6 +50,7 @@ retailer-case-study/
 ├── 08_verify_aggregate_totals.sql
 │
 ├── retailer.db
+├── retailer_original_random_pricing.db
 ├── case-study-report.md
 └── README.md
 ```
@@ -196,7 +197,11 @@ sqlite3 --box retailer.db ".read 08_verify_aggregate_totals.sql"
 sqlite3 retailer.db "PRAGMA foreign_key_check;"
 ```
 
-The supplied `retailer.db` is the cleaned canonical dataset used for the reported results. The SQL scripts and database are provided for inspection and query execution; a complete fresh-database rebuild also requires the original data-loading procedure, which is not included in this project version.
+The supplied `retailer.db` is the cleaned canonical dataset used
+for the reported results. The SQL scripts and databases are
+provided for inspection and query execution; a complete fresh
+database rebuild also requires the original data-loading
+procedure, which is not included in this project version.
 
 ## Database versions and data provenance
 
@@ -207,9 +212,17 @@ Two database versions were retained during the investigation:
 | `retailer.db` | Cleaned canonical dataset with consistent product pricing | 12,350 |
 | `retailer_original_random_pricing.db` | Original dataset with randomly generated per-order prices | 14,088 |
 
-The difference in totals reflects the different pricing data, not an aggregation error.
+The original database is preserved unchanged and included for
+historical reference, data provenance, and independent inspection.
 
-The cleaned canonical database is the reference dataset for the final verification results.
+The difference in total spending reflects the different pricing
+data, not an aggregation error.
+
+The cleaned canonical database is the reference dataset for the
+final verification results.
+
+Both databases passed SQLite integrity checks and returned no
+foreign-key violations during verification.
 
 ## Documentation
 
@@ -224,4 +237,4 @@ This project demonstrates a practical SQL troubleshooting workflow, from relatio
 
 It highlights the importance of understanding table relationships, checking aggregation logic, and validating results rather than relying solely on successful query execution.
 
-**Project status:** Practical investigation complete; final reproducibility review and publication pending.
+**Project status:** Practical investigation complete; published on GitHub. Both database versions are included for inspection and verification.
