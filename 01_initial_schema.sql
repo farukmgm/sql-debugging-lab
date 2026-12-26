@@ -1,0 +1,21 @@
+CREATE TABLE IF NOT EXISTS "customers" (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    customer_name TEXT UNIQUE NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE IF NOT EXISTS "orders" (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    customer_id INTEGER NOT NULL,
+    item_id INTEGER NOT NULL,
+    quantity INTEGER NOT NULL,
+    price NUMERIC NOT NULL,
+    order_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    ship_date TIMESTAMP,
+    is_shipped BOOLEAN DEFAULT 0,
+    FOREIGN KEY (customer_id) REFERENCES customers(id),
+    FOREIGN KEY (item_id) REFERENCES order_items(id)
+);
+CREATE TABLE IF NOT EXISTS "order_items" (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    item_name TEXT UNIQUE NOT NULL
+);
